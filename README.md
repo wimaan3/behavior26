@@ -22,7 +22,8 @@ Authors: Imaan Soltanalipour, Jeffrey Le.
 
 π₀.₅ fine-tuned for 6,000 steps from the organisers' released `turning_on_radio` checkpoint,
 vision-language backbone frozen, with an auxiliary progress head (λ 0.15). The paired A/B finds
-**no effect of the head** (ΔQ +0.019, 95% CI [−0.091, +0.128], p = 0.73). One task of 100 was
+**no effect of the head** (ΔQ +0.019, 95% CI [−0.091, +0.128], p = 0.73). That is a null
+result, not evidence of no effect: at 80% power this design detects only |ΔQ| ≥ 0.155. One task of 100 was
 attempted, so the overall challenge score is about 0.0045. Details and caveats are in the report.
 
 **1. Serve the policy** (one GPU with bfloat16 support, ~6 GB of GPU memory):
