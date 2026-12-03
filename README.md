@@ -76,6 +76,7 @@ GPUs: [`docs/RUNPOD-FINDINGS.md`](docs/RUNPOD-FINDINGS.md).
 
 | | |
 |---|---|
+| **Follow-ups, Dec 2026** | [Session F](docs/sessionF-2026-12-03-grad-share/): the progress term's share of the update falls from 47% to 0.5% over shot two. [Session G](docs/sessionG-2026-12-03-holdout/): retrained with 20 held-out radio demos. The head generalises (held-out AUROC 0.9995), but arm A's features already encode the label (probe AUROC 0.93), and held-out action loss is 1.2% worse with the head. |
 | **Measured on GPU** | The evaluator renders and scores on RunPod. **Baseline Q = 0.111** (released checkpoint, `turning_on_radio`, n=27). Evaluation cost model: scene load once per job, 30.8 s per instance, 20.4 FPS end to end. |
 | **Validated on real data** | Per-task slicing, progress-label merge and compaction: 10/10 checks, five silent-corruption bugs caught first. |
 | **Trained on GPU (rungs 1–5, 1,000 steps)** | Both arms fit at batch 32 on an RTX PRO 4500. The progress head **learns** (z = 18.7) and does **not** degrade the action loss. λ ≈ 0.14–0.15 gives the head a 20% gradient share. Throughput does not depend on task count. |
