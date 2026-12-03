@@ -32,7 +32,7 @@
 set -uo pipefail
 
 BRANCH="${BRANCH:-main}"
-RESULTS_REPO="${RESULTS_REPO:-imaan3/behavior26-pilot}"
+RESULTS_REPO="${RESULTS_REPO:-Elmdin/behavior26-pilot}"
 STEPS="${STEPS:-101}"
 TG_INTERVAL="${TG_INTERVAL:-5}"
 TG_BATCH="${TG_BATCH:-8}"

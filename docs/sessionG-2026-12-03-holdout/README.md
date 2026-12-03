@@ -25,7 +25,7 @@ horizon, 1,024-d) for a linear probe cross-validated over episodes
 | Training | 383–387 min per arm at 3.7 s/step, RTX PRO 4500; no restarts or stalls |
 | Evaluation | 39 min |
 | Cost | ≈ $10.5 (3 pods at $0.72/h) |
-| Checkpoints | private `imaan3/behavior26-ckpts`, `holdout/arm{A,B}/5999/` |
+| Checkpoints | private `Elmdin/behavior26-ckpts`, `holdout/arm{A,B}/5999/` |
 
 ## Result
 
