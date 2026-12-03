@@ -1,0 +1,38 @@
+{
+  "lambda": 0.15,
+  "start": {
+    "n_steps": 101,
+    "n_grad_measurements": 21,
+    "first_step_progress_loss": 0.6616,
+    "first_step_action_loss": 0.1014,
+    "median_progress_loss": 0.5829,
+    "median_action_loss": 0.0576,
+    "median_grad_norm_action": 0.732408,
+    "median_grad_norm_progress_raw": 4.136935,
+    "median_grad_norm_progress": 0.62054,
+    "median_progress_grad_share": 0.467562,
+    "median_grad_cosine_action_progress": -0.052209
+  },
+  "end": {
+    "n_steps": 101,
+    "n_grad_measurements": 21,
+    "first_step_progress_loss": 0.0001,
+    "first_step_action_loss": 0.0185,
+    "median_progress_loss": 0.0003,
+    "median_action_loss": 0.0221,
+    "median_grad_norm_action": 0.43969,
+    "median_grad_norm_progress_raw": 0.017812,
+    "median_grad_norm_progress": 0.002672,
+    "median_progress_grad_share": 0.005357,
+    "median_grad_cosine_action_progress": 0.030339
+  },
+  "compare": {
+    "ratio_grad_norm_progress_raw": 0.004305603061203524,
+    "ratio_progress_grad_share": 0.011457304058071443,
+    "ratio_grad_norm_action": 0.6003347860755208,
+    "checks": [
+      "ok   end checkpoint opens at progress_loss=0.0001: trained head loaded"
+    ],
+    "valid": true
+  }
+}
