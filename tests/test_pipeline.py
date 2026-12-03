@@ -355,6 +355,20 @@ def test_paired_beats_unpaired_when_instances_differ_in_difficulty(tmp_path):
         unpaired_stats(merged)["min_detectable_dq"]
 
 
+def test_mde_at_80_power_matches_paper_and_exceeds_ci_half_width():
+    """The paper's 'detectable dQ at 80% power' must come from compare.py, not by hand.
+
+    Shot one (shoes, n=25, SE 0.0191) -> 0.056; shot two (radio, n=27, SE 0.0533) -> 0.155.
+    The CI half-width (what compare.py used to print as 'could detect') is ~1.4x smaller.
+    """
+    pytest.importorskip("scipy")
+    from analysis.compare import _mde, _t_critical
+    assert round(_mde(0.0191, 24), 3) == 0.056
+    assert round(_mde(0.0533, 26), 3) == 0.155
+    half = _t_critical(24)[0] * 0.0191
+    assert _mde(0.0191, 24) > 1.3 * half
+
+
 # --------------------------------------------------------------------------------------
 # live protocol test: null server <-> mock evaluator
 # --------------------------------------------------------------------------------------

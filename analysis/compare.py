@@ -86,6 +86,18 @@ def _t_critical(dof: int, confidence: float = 0.95) -> tuple[float, str]:
         return NormalDist().inv_cdf(0.5 + confidence / 2), "normal approx (scipy absent)"
 
 
+def _mde(se: float, dof: int, confidence: float = 0.95, power: float = 0.80) -> float:
+    """Smallest |dQ| a two-sided test at `confidence` detects with probability `power`.
+
+    (t_{1-alpha/2} + t_{power}) * SE. The CI half-width alone (t_{1-alpha/2} * SE) is
+    the effect detected only half the time, so reporting it as "could detect"
+    overstates the resolution of a run by roughly 1.4x.
+    """
+    crit, _ = _t_critical(dof, confidence)
+    beta, _ = _t_critical(dof, 2 * power - 1)  # one-sided quantile at `power`
+    return (crit + beta) * se
+
+
 def _p_value(t_stat: float, dof: int) -> float | None:
     try:
         from scipy import stats  # type: ignore
@@ -176,7 +188,7 @@ def paired_stats(merged: pd.DataFrame, confidence: float = 0.95) -> dict:
             "n_pairs": 1, "mean_dq": round(mean_d, 4), "sd_dq": None, "se_dq": None,
             "ci_low": None, "ci_high": None, "ci_method": "undefined (n=1)",
             "t_stat": None, "p_value": None, "significant": False,
-            "min_detectable_dq": None,
+            "min_detectable_dq": None, "mde_80": None,
         }
 
     sd_d = float(d.std(ddof=1))
@@ -198,8 +210,10 @@ def paired_stats(merged: pd.DataFrame, confidence: float = 0.95) -> dict:
         "p_value": round(p, 5) if p is not None else None,
         # Significant iff the CI excludes zero.
         "significant": bool(se_d > 0 and abs(mean_d) > half),
-        # The dQ this sweep could have detected -- the honest resolution of the run.
+        # CI half-width: the dQ this sweep would detect only ~50% of the time.
         "min_detectable_dq": round(half, 4),
+        # The dQ detected with 80% power at the same alpha -- report this one.
+        "mde_80": round(_mde(se_d, n - 1, confidence), 4),
     }
 
 
@@ -221,13 +235,14 @@ def unpaired_stats(merged: pd.DataFrame, confidence: float = 0.95) -> dict:
     b = merged["q_score_b"].astype(float)
     n = len(a)
     if n < 2:
-        return {"se_dq": None, "min_detectable_dq": None}
+        return {"se_dq": None, "min_detectable_dq": None, "mde_80": None}
 
     se = math.sqrt(a.var(ddof=1) / n + b.var(ddof=1) / n)
     crit, _ = _t_critical(2 * n - 2, confidence)
     return {
         "se_dq": round(se, 4),
         "min_detectable_dq": round(crit * se, 4),
+        "mde_80": round(_mde(se, 2 * n - 2, confidence), 4),
     }
 
 
@@ -285,8 +300,10 @@ def report(merged: pd.DataFrame, coverage: dict, dir_a: Path, dir_b: Path,
 
         if unp["min_detectable_dq"]:
             print(f"\n  resolution on these {stats['n_pairs']} unit(s):")
-            print(f"    paired    could detect dQ >= {stats['min_detectable_dq']:.4f}")
-            print(f"    unpaired  could detect dQ >= {unp['min_detectable_dq']:.4f}")
+            print(f"    paired    detects |dQ| >= {stats['mde_80']:.4f} at 80% power"
+                  f"  (CI half-width {stats['min_detectable_dq']:.4f})")
+            print(f"    unpaired  detects |dQ| >= {unp['mde_80']:.4f} at 80% power"
+                  f"  (CI half-width {unp['min_detectable_dq']:.4f})")
             if stats["min_detectable_dq"] and stats["min_detectable_dq"] > 0:
                 gain = unp["min_detectable_dq"] / stats["min_detectable_dq"]
                 print(f"    pairing bought {gain:.1f}x resolution for the same GPU spend")

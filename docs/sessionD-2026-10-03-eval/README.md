@@ -91,8 +91,9 @@ coffee, so a shoes pair costs ~$0.40.
 | **ΔQ (B − A)** | **+0.008**, 95% CI [−0.066, +0.082], p = 0.81 | |
 
 **Not significant.** The arms score on *different* instances (A on 10, 14, 15, 21; B on 17,
-18, 21). With one attempt per instance, the simulator's run-to-run noise dominates. This
-sample can only detect |ΔQ| ≥ 0.074.
+18, 21). With one attempt per instance, the simulator's run-to-run noise dominates. At 80%
+power this sample can only detect |ΔQ| ≥ 0.103 (0.074 is the CI half-width; corrected
+3 Dec 2026).
 
 Next, running now: both arms on shoes instances 22–36, completing the frozen n = 27.
 
@@ -108,7 +109,8 @@ Arm A and arm B each ran once on shoes instances 10–34
 | **ΔQ (B − A)** | **+0.008**, 95% CI [−0.031, +0.047], p = 0.68 | |
 
 **Not significant.** At 10k steps from `pi05_base` with a frozen VLM, the progress head
-neither helps nor hurts measurably. The sample could detect |ΔQ| ≥ 0.039.
+neither helps nor hurts measurably. At 80% power the sample could detect only |ΔQ| ≥ 0.056 (0.039 is the CI half-width;
+corrected 3 Dec 2026).
 
 Correction to an earlier note: the slow attempts (~45 min) are not specific to arm A.
 Arm B ran at the same pace on instances 22–34. Simulation speed varies by host and
