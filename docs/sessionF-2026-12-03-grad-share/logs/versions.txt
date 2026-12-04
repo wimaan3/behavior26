@@ -1,0 +1,5 @@
+behavior26 fa5b192 (claude/wonderful-euler-u0b90p)
+jax 0.5.3 [CudaDevice(id=0)]
+openpi 0cc8e35
+released: /opt/baseline/pi05_turn_on_the_radio (17G); armB: /opt/ckpt_armB (5.8G)
+norm stats armB 17e4deff2a7fe524  released 17e4deff2a7fe524

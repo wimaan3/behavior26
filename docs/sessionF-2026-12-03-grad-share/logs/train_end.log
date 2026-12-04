@@ -1,0 +1,308 @@
+tasks             ['turning_on_radio'] (LeRobotDataset)
+config            pi05_b1k_frozen_vlm_progress
+exp_name          grad_end
+dataset_root      /opt/merged/turning_on_radio
+repo_id           turning_on_radio
+assets_dir        /opt/assets/pi05_b1k_frozen_vlm_progress
+norm_stats loaded True
+checkpoint_dir    /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end
+progress_key      progress
+progress_weight   0.15
+weight_loader     CheckpointWeightLoader(params_path='/opt/ckpt_armB/params', missing_regex='.*(lora|progress).*')
+term_grad_norms   True
+progress_head     True
+keep_period       5000
+lr_schedule       CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=6000, decay_lr=2.5e-06)
+08:16:28.643 [I] Running on: 48ed5dd730fd                                                         (244343:train_b1k.py:451)
+INFO:2026-12-03 08:16:29,090:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+08:16:29.090 [I] Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig' (244343:xla_bridge.py:925)
+INFO:2026-12-03 08:16:29,091:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+08:16:29.091 [I] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory (244343:xla_bridge.py:925)
+08:16:29.959 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7060703c7dd0> (244343:base_pytree_checkpoint_handler.py:334)
+08:16:29.959 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7060703c7dd0> (244343:base_pytree_checkpoint_handler.py:334)
+08:16:29.960 [I] [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID. (244343:multihost.py:390)
+08:16:29.960 [I] [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x705e9ed36310>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea407ba50>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea4143c90>}, handler_registry=None (244343:checkpoint_manager.py:620)
+08:16:29.960 [I] Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x705e9ed36310>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`. (244343:composite_checkpoint_handler.py:234)
+08:16:29.960 [I] Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea407ba50>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (244343:composite_checkpoint_handler.py:234)
+08:16:29.960 [I] Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea4143c90>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (244343:composite_checkpoint_handler.py:234)
+08:16:29.960 [I] Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x705ea4143710>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (244343:composite_checkpoint_handler.py:234)
+08:16:29.961 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x705e9ed36310>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x705e9ed36310>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea407ba50>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea407ba50>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea4143c90>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x705ea4143c90>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x705ea4143710>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x705ea4143710>}). (244343:composite_checkpoint_handler.py:502)
+08:16:29.961 [I] orbax-checkpoint version: 0.11.13                                                (244343:abstract_checkpointer.py:35)
+08:16:29.961 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x705e9ed47880> timeout: 7200 secs and primary_host=0 for async checkpoint writes (244343:async_checkpointer.py:170)
+08:16:29.961 [I] Found 0 checkpoint steps in /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end (244343:checkpoint_manager.py:1701)
+08:16:29.961 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=5000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x705e9ed7be90> (244343:checkpoint_manager.py:801)
+08:16:30.113 [I] Loaded norm stats from /opt/assets/pi05_b1k_frozen_vlm_progress/turning_on_radio (244343:config.py:213)
+08:19:20.963 [I] Initialized data loader:
+[0].images['base_0_rgb']: (32, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (32, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (32, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (32,)@bool
+[0].image_masks['left_wrist_0_rgb']: (32,)@bool
+[0].image_masks['right_wrist_0_rgb']: (32,)@bool
+[0].state: (32, 32)@float32
+[0].tokenized_prompt: (32, 200)@int32
+[0].tokenized_prompt_mask: (32, 200)@bool
+[0].progress: (32, 1)@float32
+[1]: (32, 32, 32)@float32 (244343:train_b1k.py:483)
+wandb: WARNING Data passed to `wandb.Image` should consist of values in the range [0, 255], image data will be normalized to this range, but behavior will be removed in a future version of wandb.
+08:19:24.196 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7060703c7dd0> (244343:base_pytree_checkpoint_handler.py:334)
+08:19:24.270 [I] Restoring checkpoint from /opt/ckpt_armB/params.                                 (244343:checkpointer.py:298)
+08:19:36.898 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 571.5 MiB/s (total bytes: 7.0 GiB) (time elapsed: 12 seconds) (per-host) (244343:base_pytree_checkpoint_handler.py:114)
+08:19:36.898 [I] Finished restoring checkpoint in 12.63 seconds from /opt/ckpt_armB/params.       (244343:checkpointer.py:309)
+08:19:46.696 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@bfloat16
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@bfloat16
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@bfloat16
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@bfloat16
+['PaliGemma']['img']['head']['bias'].value: (2048,)@bfloat16
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@bfloat16
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@bfloat16
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@bfloat16
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@bfloat16
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@float32
+['action_in_proj']['bias'].value: (1024,)@float32
+['action_in_proj']['kernel'].value: (32, 1024)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (1024, 32)@float32
+['progress_out_proj']['bias'].value: (1,)@float32
+['progress_out_proj']['kernel'].value: (1024, 1)@float32
+['time_mlp_in']['bias'].value: (1024,)@float32
+['time_mlp_in']['kernel'].value: (1024, 1024)@float32
+['time_mlp_out']['bias'].value: (1024,)@float32
+['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (244343:train_b1k.py:494)
+08:19:46.769 [I] Progress on: -/101 rate:- remaining:? elapsed:00:00 postfix:-                    (244343:tqdm_logging.py:145)
+Step 0: action_loss=0.0185, grad_norm=0.1549, loss=0.0185, param_norm=1806.5869, progress_loss=0.0001
+08:19:57.096 [I] Progress on: -/101 rate:- remaining:? elapsed:00:10 postfix:-                    (244343:tqdm_logging.py:145)
+Step 0: grad_cosine_action_progress=0.156168, grad_norm_action=0.367708, grad_norm_progress=0.013294, grad_norm_progress_raw=0.088626, progress_grad_share=0.034892
+Step 1: action_loss=0.0237, grad_norm=0.1862, loss=0.0238, param_norm=1806.5869, progress_loss=0.0004
+08:20:10.147 [I] Progress on: 1.00it/101it rate:19.8s/it remaining:33:02 elapsed:00:23 postfix:-  (244343:tqdm_logging.py:145)
+Step 2: action_loss=0.0221, grad_norm=0.1527, loss=0.0223, param_norm=1806.5869, progress_loss=0.0014
+Step 3: action_loss=0.0346, grad_norm=0.2011, loss=0.0346, param_norm=1806.5869, progress_loss=0.0003
+Step 4: action_loss=0.0239, grad_norm=0.1646, loss=0.0240, param_norm=1806.5869, progress_loss=0.0005
+08:20:21.115 [I] Progress on: 4.00it/101it rate:5.9s/it remaining:09:28 elapsed:00:34 postfix:-   (244343:tqdm_logging.py:145)
+Step 5: action_loss=0.0241, grad_norm=0.1989, loss=0.0242, param_norm=1806.5869, progress_loss=0.0004
+Step 5: grad_cosine_action_progress=0.066589, grad_norm_action=0.479734, grad_norm_progress=0.004743, grad_norm_progress_raw=0.031619, progress_grad_share=0.009790
+Step 6: action_loss=0.0202, grad_norm=0.1391, loss=0.0203, param_norm=1806.5869, progress_loss=0.0004
+Step 7: action_loss=0.0203, grad_norm=0.1706, loss=0.0204, param_norm=1806.5869, progress_loss=0.0002
+08:20:33.732 [I] Progress on: 7.00it/101it rate:4.7s/it remaining:07:17 elapsed:00:46 postfix:-   (244343:tqdm_logging.py:145)
+Step 8: action_loss=0.0212, grad_norm=0.1596, loss=0.0212, param_norm=1806.5869, progress_loss=0.0002
+Step 9: action_loss=0.0241, grad_norm=0.1652, loss=0.0242, param_norm=1806.5869, progress_loss=0.0004
+Step 10: action_loss=0.0232, grad_norm=0.1934, loss=0.0233, param_norm=1806.5869, progress_loss=0.0002
+08:20:44.528 [I] Progress on: 10.0it/101it rate:3.9s/it remaining:05:58 elapsed:00:57 postfix:-   (244343:tqdm_logging.py:145)
+Step 10: grad_cosine_action_progress=0.106247, grad_norm_action=0.422832, grad_norm_progress=0.000937, grad_norm_progress_raw=0.006245, progress_grad_share=0.002211
+Step 11: action_loss=0.0233, grad_norm=0.1650, loss=0.0234, param_norm=1806.5869, progress_loss=0.0003
+Step 12: action_loss=0.0185, grad_norm=0.1802, loss=0.0186, param_norm=1806.5869, progress_loss=0.0004
+Step 13: action_loss=0.0194, grad_norm=0.2032, loss=0.0194, param_norm=1806.5869, progress_loss=0.0002
+08:20:57.145 [I] Progress on: 13.0it/101it rate:4.0s/it remaining:05:50 elapsed:01:10 postfix:-   (244343:tqdm_logging.py:145)
+Step 14: action_loss=0.0253, grad_norm=0.2472, loss=0.0254, param_norm=1806.5869, progress_loss=0.0002
+Step 15: action_loss=0.0200, grad_norm=0.1704, loss=0.0200, param_norm=1806.5869, progress_loss=0.0001
+Step 15: grad_cosine_action_progress=-0.123825, grad_norm_action=0.572786, grad_norm_progress=0.005192, grad_norm_progress_raw=0.034612, progress_grad_share=0.008983
+Step 16: action_loss=0.0242, grad_norm=0.1991, loss=0.0256, param_norm=1806.5869, progress_loss=0.0095
+08:21:09.797 [I] Progress on: 16.0it/101it rate:4.3s/it remaining:06:03 elapsed:01:23 postfix:-   (244343:tqdm_logging.py:145)
+Step 17: action_loss=0.0320, grad_norm=0.2602, loss=0.0321, param_norm=1806.5869, progress_loss=0.0007
+Step 18: action_loss=0.0135, grad_norm=0.1113, loss=0.0135, param_norm=1806.5869, progress_loss=0.0003
+Step 19: action_loss=0.0270, grad_norm=0.1950, loss=0.0272, param_norm=1806.5869, progress_loss=0.0010
+08:21:20.668 [I] Progress on: 19.0it/101it rate:3.8s/it remaining:05:15 elapsed:01:33 postfix:-   (244343:tqdm_logging.py:145)
+Step 20: action_loss=0.0140, grad_norm=0.1048, loss=0.0140, param_norm=1806.5869, progress_loss=0.0002
+Step 20: grad_cosine_action_progress=0.152333, grad_norm_action=0.419370, grad_norm_progress=0.005976, grad_norm_progress_raw=0.039840, progress_grad_share=0.014050
+Step 21: action_loss=0.0180, grad_norm=0.1387, loss=0.0180, param_norm=1806.5869, progress_loss=0.0004
+Step 22: action_loss=0.0183, grad_norm=0.1329, loss=0.0183, param_norm=1806.5869, progress_loss=0.0002
+08:21:33.368 [I] Progress on: 22.0it/101it rate:4.1s/it remaining:05:22 elapsed:01:46 postfix:-   (244343:tqdm_logging.py:145)
+Step 23: action_loss=0.0244, grad_norm=0.1908, loss=0.0245, param_norm=1806.5870, progress_loss=0.0007
+Step 24: action_loss=0.0235, grad_norm=0.1621, loss=0.0236, param_norm=1806.5869, progress_loss=0.0006
+Step 25: action_loss=0.0249, grad_norm=0.1751, loss=0.0249, param_norm=1806.5869, progress_loss=0.0002
+08:21:44.339 [I] Progress on: 25.0it/101it rate:3.8s/it remaining:04:49 elapsed:01:57 postfix:-   (244343:tqdm_logging.py:145)
+Step 25: grad_cosine_action_progress=0.030339, grad_norm_action=0.496112, grad_norm_progress=0.002672, grad_norm_progress_raw=0.017812, progress_grad_share=0.005357
+Step 26: action_loss=0.0280, grad_norm=0.1918, loss=0.0280, param_norm=1806.5870, progress_loss=0.0002
+Step 27: action_loss=0.0224, grad_norm=0.1602, loss=0.0227, param_norm=1806.5870, progress_loss=0.0019
+Step 28: action_loss=0.0220, grad_norm=0.1434, loss=0.0220, param_norm=1806.5870, progress_loss=0.0002
+08:21:57.361 [I] Progress on: 28.0it/101it rate:4.0s/it remaining:04:54 elapsed:02:10 postfix:-   (244343:tqdm_logging.py:145)
+Step 29: action_loss=0.0165, grad_norm=0.1225, loss=0.0165, param_norm=1806.5869, progress_loss=0.0001
+Step 30: action_loss=0.0214, grad_norm=0.1487, loss=0.0216, param_norm=1806.5869, progress_loss=0.0011
+Step 30: grad_cosine_action_progress=0.027467, grad_norm_action=0.380877, grad_norm_progress=0.001023, grad_norm_progress_raw=0.006820, progress_grad_share=0.002679
+Step 31: action_loss=0.0190, grad_norm=0.1448, loss=0.0191, param_norm=1806.5869, progress_loss=0.0006
+08:22:10.142 [I] Progress on: 31.0it/101it rate:4.3s/it remaining:05:02 elapsed:02:23 postfix:-   (244343:tqdm_logging.py:145)
+Step 32: action_loss=0.0307, grad_norm=0.2458, loss=0.0307, param_norm=1806.5869, progress_loss=0.0001
+Step 33: action_loss=0.0212, grad_norm=0.1546, loss=0.0212, param_norm=1806.5869, progress_loss=0.0003
+Step 34: action_loss=0.0248, grad_norm=0.1778, loss=0.0248, param_norm=1806.5869, progress_loss=0.0002
+08:22:21.069 [I] Progress on: 34.0it/101it rate:3.9s/it remaining:04:19 elapsed:02:34 postfix:-   (244343:tqdm_logging.py:145)
+Step 35: action_loss=0.0186, grad_norm=0.1460, loss=0.0186, param_norm=1806.5869, progress_loss=0.0002
+Step 35: grad_cosine_action_progress=-0.182270, grad_norm_action=0.439690, grad_norm_progress=0.004870, grad_norm_progress_raw=0.032464, progress_grad_share=0.010954
+Step 36: action_loss=0.0181, grad_norm=0.1581, loss=0.0182, param_norm=1806.5869, progress_loss=0.0002
+Step 37: action_loss=0.0245, grad_norm=0.1913, loss=0.0246, param_norm=1806.5869, progress_loss=0.0008
+08:22:33.813 [I] Progress on: 37.0it/101it rate:4.1s/it remaining:04:22 elapsed:02:47 postfix:-   (244343:tqdm_logging.py:145)
+Step 38: action_loss=0.0308, grad_norm=0.2033, loss=0.0309, param_norm=1806.5869, progress_loss=0.0002
+Step 39: action_loss=0.0212, grad_norm=0.1560, loss=0.0213, param_norm=1806.5869, progress_loss=0.0007
+Step 40: action_loss=0.0417, grad_norm=0.3135, loss=0.0417, param_norm=1806.5869, progress_loss=0.0002
+08:22:44.755 [I] Progress on: 40.0it/101it rate:3.8s/it remaining:03:52 elapsed:02:57 postfix:-   (244343:tqdm_logging.py:145)
+Step 40: grad_cosine_action_progress=-0.055760, grad_norm_action=0.595327, grad_norm_progress=0.000488, grad_norm_progress_raw=0.003253, progress_grad_share=0.000819
+Step 41: action_loss=0.0200, grad_norm=0.1763, loss=0.0200, param_norm=1806.5869, progress_loss=0.0001
+Step 42: action_loss=0.0250, grad_norm=0.2120, loss=0.0250, param_norm=1806.5869, progress_loss=0.0003
+Step 43: action_loss=0.0200, grad_norm=0.7488, loss=0.0333, param_norm=1806.5869, progress_loss=0.0883
+08:22:57.502 [I] Progress on: 43.0it/101it rate:4.0s/it remaining:03:50 elapsed:03:10 postfix:-   (244343:tqdm_logging.py:145)
+Step 44: action_loss=0.0271, grad_norm=0.2547, loss=0.0276, param_norm=1806.5869, progress_loss=0.0033
+Step 45: action_loss=0.0225, grad_norm=0.1582, loss=0.0225, param_norm=1806.5869, progress_loss=0.0003
+Step 45: grad_cosine_action_progress=0.021340, grad_norm_action=0.424705, grad_norm_progress=0.003026, grad_norm_progress_raw=0.020175, progress_grad_share=0.007075
+Step 46: action_loss=0.0230, grad_norm=0.1738, loss=0.0230, param_norm=1806.5869, progress_loss=0.0003
+08:23:10.264 [I] Progress on: 46.0it/101it rate:4.3s/it remaining:03:56 elapsed:03:23 postfix:-   (244343:tqdm_logging.py:145)
+Step 47: action_loss=0.0526, grad_norm=0.3919, loss=0.0527, param_norm=1806.5869, progress_loss=0.0008
+Step 48: action_loss=0.0162, grad_norm=0.1234, loss=0.0162, param_norm=1806.5869, progress_loss=0.0003
+Step 49: action_loss=0.0292, grad_norm=0.2598, loss=0.0292, param_norm=1806.5869, progress_loss=0.0005
+08:23:21.282 [I] Progress on: 49.0it/101it rate:3.9s/it remaining:03:22 elapsed:03:34 postfix:-   (244343:tqdm_logging.py:145)
+Step 50: action_loss=0.0192, grad_norm=0.1546, loss=0.0195, param_norm=1806.5869, progress_loss=0.0019
+Step 50: grad_cosine_action_progress=0.056707, grad_norm_action=0.473313, grad_norm_progress=0.001147, grad_norm_progress_raw=0.007646, progress_grad_share=0.002417
+Step 51: action_loss=0.0246, grad_norm=0.1485, loss=0.0247, param_norm=1806.5869, progress_loss=0.0010
+Step 52: action_loss=0.0193, grad_norm=0.1497, loss=0.0193, param_norm=1806.5869, progress_loss=0.0002
+08:23:34.324 [I] Progress on: 52.0it/101it rate:4.2s/it remaining:03:25 elapsed:03:47 postfix:-   (244343:tqdm_logging.py:145)
+Step 53: action_loss=0.0259, grad_norm=0.1804, loss=0.0259, param_norm=1806.5869, progress_loss=0.0003
+Step 54: action_loss=0.0232, grad_norm=0.1780, loss=0.0232, param_norm=1806.5869, progress_loss=0.0004
+Step 55: action_loss=0.0142, grad_norm=0.1471, loss=0.0142, param_norm=1806.5869, progress_loss=0.0001
+08:23:45.307 [I] Progress on: 55.0it/101it rate:3.8s/it remaining:02:56 elapsed:03:58 postfix:-   (244343:tqdm_logging.py:145)
+Step 55: grad_cosine_action_progress=-0.042462, grad_norm_action=0.341497, grad_norm_progress=0.000325, grad_norm_progress_raw=0.002166, progress_grad_share=0.000950
+Step 56: action_loss=0.0241, grad_norm=0.1947, loss=0.0241, param_norm=1806.5869, progress_loss=0.0002
+Step 57: action_loss=0.0250, grad_norm=0.2337, loss=0.0273, param_norm=1806.5869, progress_loss=0.0153
+Step 58: action_loss=0.0137, grad_norm=0.0971, loss=0.0137, param_norm=1806.5869, progress_loss=0.0002
+08:23:58.069 [I] Progress on: 58.0it/101it rate:4.0s/it remaining:02:51 elapsed:04:11 postfix:-   (244343:tqdm_logging.py:145)
+Step 59: action_loss=0.0333, grad_norm=0.2396, loss=0.0335, param_norm=1806.5869, progress_loss=0.0011
+Step 60: action_loss=0.0176, grad_norm=0.1222, loss=0.0177, param_norm=1806.5869, progress_loss=0.0003
+Step 60: grad_cosine_action_progress=0.085834, grad_norm_action=0.325660, grad_norm_progress=0.001204, grad_norm_progress_raw=0.008028, progress_grad_share=0.003684
+Step 61: action_loss=0.0186, grad_norm=0.1179, loss=0.0186, param_norm=1806.5869, progress_loss=0.0002
+08:24:10.828 [I] Progress on: 61.0it/101it rate:4.3s/it remaining:02:52 elapsed:04:24 postfix:-   (244343:tqdm_logging.py:145)
+Step 62: action_loss=0.0138, grad_norm=0.1091, loss=0.0139, param_norm=1806.5869, progress_loss=0.0002
+Step 63: action_loss=0.0205, grad_norm=0.1639, loss=0.0205, param_norm=1806.5869, progress_loss=0.0001
+Step 64: action_loss=0.0166, grad_norm=0.1490, loss=0.0166, param_norm=1806.5869, progress_loss=0.0002
+08:24:21.773 [I] Progress on: 64.0it/101it rate:3.9s/it remaining:02:23 elapsed:04:35 postfix:-   (244343:tqdm_logging.py:145)
+Step 65: action_loss=0.0303, grad_norm=0.2073, loss=0.0304, param_norm=1806.5869, progress_loss=0.0003
+Step 65: grad_cosine_action_progress=-0.000089, grad_norm_action=0.513072, grad_norm_progress=0.000981, grad_norm_progress_raw=0.006543, progress_grad_share=0.001909
+Step 66: action_loss=0.0310, grad_norm=0.4046, loss=0.0310, param_norm=1806.5869, progress_loss=0.0002
+Step 67: action_loss=0.0235, grad_norm=0.2235, loss=0.0236, param_norm=1806.5869, progress_loss=0.0003
+08:24:34.539 [I] Progress on: 67.0it/101it rate:4.1s/it remaining:02:19 elapsed:04:47 postfix:-   (244343:tqdm_logging.py:145)
+Step 68: action_loss=0.0242, grad_norm=0.1765, loss=0.0243, param_norm=1806.5869, progress_loss=0.0005
+Step 69: action_loss=0.0241, grad_norm=0.1902, loss=0.0244, param_norm=1806.5869, progress_loss=0.0022
+Step 70: action_loss=0.0200, grad_norm=0.1567, loss=0.0203, param_norm=1806.5869, progress_loss=0.0022
+08:24:45.494 [I] Progress on: 70.0it/101it rate:3.8s/it remaining:01:58 elapsed:04:58 postfix:-   (244343:tqdm_logging.py:145)
+Step 70: grad_cosine_action_progress=0.145847, grad_norm_action=0.492311, grad_norm_progress=1.156661, grad_norm_progress_raw=7.711071, progress_grad_share=0.701444
+Step 71: action_loss=0.0199, grad_norm=0.1631, loss=0.0201, param_norm=1806.5869, progress_loss=0.0010
+Step 72: action_loss=0.0219, grad_norm=0.1706, loss=0.0236, param_norm=1806.5869, progress_loss=0.0108
+Step 73: action_loss=0.0170, grad_norm=0.1284, loss=0.0171, param_norm=1806.5869, progress_loss=0.0002
+08:24:58.327 [I] Progress on: 73.0it/101it rate:4.0s/it remaining:01:51 elapsed:05:11 postfix:-   (244343:tqdm_logging.py:145)
+Step 74: action_loss=0.0187, grad_norm=0.1595, loss=0.0188, param_norm=1806.5869, progress_loss=0.0005
+Step 75: action_loss=0.0209, grad_norm=0.1353, loss=0.0210, param_norm=1806.5869, progress_loss=0.0009
+Step 75: grad_cosine_action_progress=-0.142634, grad_norm_action=0.397253, grad_norm_progress=0.003785, grad_norm_progress_raw=0.025236, progress_grad_share=0.009439
+Step 76: action_loss=0.0187, grad_norm=0.1287, loss=0.0188, param_norm=1806.5869, progress_loss=0.0002
+08:25:11.394 [I] Progress on: 76.0it/101it rate:4.4s/it remaining:01:49 elapsed:05:24 postfix:-   (244343:tqdm_logging.py:145)
+Step 77: action_loss=0.0170, grad_norm=0.1373, loss=0.0171, param_norm=1806.5869, progress_loss=0.0008
+Step 78: action_loss=0.0237, grad_norm=0.1485, loss=0.0237, param_norm=1806.5869, progress_loss=0.0002
+Step 79: action_loss=0.0178, grad_norm=0.1654, loss=0.0179, param_norm=1806.5869, progress_loss=0.0002
+08:25:22.389 [I] Progress on: 79.0it/101it rate:3.9s/it remaining:01:26 elapsed:05:35 postfix:-   (244343:tqdm_logging.py:145)
+Step 80: action_loss=0.0298, grad_norm=0.2595, loss=0.0298, param_norm=1806.5869, progress_loss=0.0005
+Step 80: grad_cosine_action_progress=0.126983, grad_norm_action=0.664495, grad_norm_progress=0.000494, grad_norm_progress_raw=0.003293, progress_grad_share=0.000743
+Step 81: action_loss=0.0244, grad_norm=0.1811, loss=0.0244, param_norm=1806.5869, progress_loss=0.0002
+Step 82: action_loss=0.0221, grad_norm=0.1666, loss=0.0222, param_norm=1806.5869, progress_loss=0.0003
+08:25:35.163 [I] Progress on: 82.0it/101it rate:4.1s/it remaining:01:18 elapsed:05:48 postfix:-   (244343:tqdm_logging.py:145)
+Step 83: action_loss=0.0147, grad_norm=0.1355, loss=0.0147, param_norm=1806.5869, progress_loss=0.0001
+Step 84: action_loss=0.0284, grad_norm=0.1923, loss=0.0284, param_norm=1806.5869, progress_loss=0.0003
+Step 85: action_loss=0.0203, grad_norm=0.1418, loss=0.0204, param_norm=1806.5869, progress_loss=0.0007
+08:25:46.118 [I] Progress on: 85.0it/101it rate:3.8s/it remaining:01:01 elapsed:05:59 postfix:-   (244343:tqdm_logging.py:145)
+Step 85: grad_cosine_action_progress=0.105181, grad_norm_action=0.537950, grad_norm_progress=0.012673, grad_norm_progress_raw=0.084485, progress_grad_share=0.023015
+Step 86: action_loss=0.0265, grad_norm=0.2218, loss=0.0266, param_norm=1806.5869, progress_loss=0.0001
+Step 87: action_loss=0.0211, grad_norm=0.1394, loss=0.0214, param_norm=1806.5869, progress_loss=0.0023
+Step 88: action_loss=0.0132, grad_norm=0.1364, loss=0.0135, param_norm=1806.5869, progress_loss=0.0018
+08:25:58.888 [I] Progress on: 88.0it/101it rate:4.0s/it remaining:00:51 elapsed:06:12 postfix:-   (244343:tqdm_logging.py:145)
+Step 89: action_loss=0.0229, grad_norm=0.1716, loss=0.0230, param_norm=1806.5869, progress_loss=0.0002
+Step 90: action_loss=0.0233, grad_norm=0.1591, loss=0.0233, param_norm=1806.5869, progress_loss=0.0005
+Step 90: grad_cosine_action_progress=-0.029823, grad_norm_action=0.376591, grad_norm_progress=0.008847, grad_norm_progress_raw=0.058981, progress_grad_share=0.022954
+Step 91: action_loss=0.0185, grad_norm=0.1294, loss=0.0186, param_norm=1806.5869, progress_loss=0.0003
+08:26:11.659 [I] Progress on: 91.0it/101it rate:4.3s/it remaining:00:43 elapsed:06:24 postfix:-   (244343:tqdm_logging.py:145)
+Step 92: action_loss=0.0251, grad_norm=0.2002, loss=0.0252, param_norm=1806.5869, progress_loss=0.0007
+Step 93: action_loss=0.0222, grad_norm=0.2085, loss=0.0222, param_norm=1806.5869, progress_loss=0.0001
+Step 94: action_loss=0.0288, grad_norm=0.2423, loss=0.0288, param_norm=1806.5869, progress_loss=0.0002
+08:26:22.620 [I] Progress on: 94.0it/101it rate:3.9s/it remaining:00:27 elapsed:06:35 postfix:-   (244343:tqdm_logging.py:145)
+Step 95: action_loss=0.0190, grad_norm=0.1431, loss=0.0190, param_norm=1806.5869, progress_loss=0.0001
+Step 95: grad_cosine_action_progress=0.107211, grad_norm_action=0.438217, grad_norm_progress=0.001072, grad_norm_progress_raw=0.007150, progress_grad_share=0.002441
+Step 96: action_loss=0.0218, grad_norm=0.1355, loss=0.0218, param_norm=1806.5869, progress_loss=0.0002
+Step 97: action_loss=0.0191, grad_norm=0.1547, loss=0.0191, param_norm=1806.5869, progress_loss=0.0001
+08:26:35.462 [I] Progress on: 97.0it/101it rate:4.1s/it remaining:00:16 elapsed:06:48 postfix:-   (244343:tqdm_logging.py:145)
+Step 98: action_loss=0.0184, grad_norm=0.1387, loss=0.0186, param_norm=1806.5869, progress_loss=0.0010
+Step 99: action_loss=0.0191, grad_norm=0.1382, loss=0.0191, param_norm=1806.5869, progress_loss=0.0002
+Step 100: action_loss=0.0232, grad_norm=0.1767, loss=0.0233, param_norm=1806.5869, progress_loss=0.0002
+08:26:46.692 [I] Progress on: 100it/101it rate:3.9s/it remaining:00:03 elapsed:06:59 postfix:-    (244343:tqdm_logging.py:145)
+Step 100: grad_cosine_action_progress=-0.111913, grad_norm_action=0.523994, grad_norm_progress=0.001169, grad_norm_progress_raw=0.007793, progress_grad_share=0.002226
+08:26:48.581 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (244343:checkpoint_manager.py:1987)
+08:26:48.582 [I] [process=0] Saving checkpoint at step 100                                        (244343:checkpoint_manager.py:1408)
+08:26:48.582 [I] [process=0] Started async saving checkpoint to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100. (244343:async_checkpointer.py:439)
+08:26:48.583 [I] Using ThreadSafeKeyValueSignalingClient                                          (244343:signaling_client.py:332)
+08:26:48.592 [I] Creating tmp directory /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0 (244343:atomicity.py:144)
+08:26:48.594 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1796286408592818479, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={"item_handlers": null, "metrics": {}, "performance_metrics": {}, "init_timestamp_nsecs": 1796286408592818479, "commit_timestamp_nsecs": null, "custom_metadata": {}} to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (244343:checkpoint.py:186)
+08:26:48.596 [I] Creating tmp directory /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (244343:atomicity.py:144)
+08:26:48.596 [I] Creating tmp directory /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (244343:atomicity.py:144)
+08:26:48.596 [I] Creating tmp directory /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (244343:atomicity.py:144)
+08:26:48.624 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (244343:replica_slices.py:341)
+08:27:03.234 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (244343:replica_slices.py:341)
+08:27:03.239 [I] Array name: 'params.PaliGemma.llm.layers.mlp.gating_einsum.value', global shape: (18, 2, 2048, 16384), write shape: (18, 2, 2048, 16384), chosen chunk shape: (18, 2, 2048, 8192) (244343:tensorstore_utils.py:408)
+08:27:03.256 [I] [process=0][thread=array_type_handler] Wrote 53 array_metadata.ArrayMetadata to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (244343:array_metadata_store.py:198)
+08:27:18.887 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 238.2 MiB/s (total bytes: 7.0 GiB) (time elapsed: 30 seconds) (per-host) (244343:base_pytree_checkpoint_handler.py:114)
+08:27:18.890 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 108.3 MiB/s (total bytes: 3.2 GiB) (time elapsed: 30 seconds) (per-host) (244343:base_pytree_checkpoint_handler.py:114)
+08:27:18.903 [I] [process=0][thread=async_save] Background save thread started.                   (244343:async_checkpointer.py:77)
+08:27:18.905 [I] Finished blocking save in 30.32 seconds. Continuing to save asynchronously to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100. (244343:async_checkpointer.py:548)
+08:27:18.906 [I] [process=0][thread=MainThread][step=100] Starting CheckpointManager Save Finalize thread=save_finalize (244343:checkpoint_manager.py:1453)
+08:27:18.907 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (244343:async_checkpointer.py:258)
+08:27:18.907 [I] {'step': 100, 'event_type': 'save', 'directory': '/opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1796286408.581692, 'wait_for_prev_duration_secs': 0.0001475811004638672, 'checkpointer_blocking_start_time': 1796286408.5821638, 'checkpointer_blocking_duration_secs': 30.32405924797058, 'get_old_steps_start_time': 1796286438.9062476, 'get_old_steps_duration_secs': 5.9604644775390625e-06, 'checkpoint_manager_blocking_start_time': 1796286408.581593, 'checkpoint_manager_blocking_duration_secs': 30.32617163658142} (244343:standard_logger.py:34)
+08:27:18.910 [I] Progress on: 101it/101it rate:13.5s/it remaining:00:00 elapsed:07:32 postfix:-   (244343:tqdm_logging.py:145)
+08:27:18.910 [I] Progress on: 101it/101it rate:13.5s/it remaining:00:00 elapsed:07:32 postfix:-   (244343:tqdm_logging.py:145)
+08:27:18.911 [I] Waiting for checkpoint manager to finish                                         (244343:train_b1k.py:555)
+08:27:18.911 [I] [process=0][thread=MainThread][step=100][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (244343:checkpoint_manager.py:1998)
+08:27:18.912 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 238.0 MiB/s (total bytes: 7.0 GiB) (time elapsed: 30 seconds) (per-host) (244343:base_pytree_checkpoint_handler.py:114)
+08:27:18.933 [I] [process=0][thread=array_type_handler] Wrote 45 array_metadata.ArrayMetadata to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (244343:array_metadata_store.py:198)
+08:27:20.815 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 101.8 MiB/s (total bytes: 3.2 GiB) (time elapsed: 32 seconds) (per-host) (244343:base_pytree_checkpoint_handler.py:114)
+08:27:20.815 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (244343:async_checkpointer.py:87)
+08:27:20.816 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1796286408592818479, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (244343:checkpoint.py:226)
+08:27:20.816 [I] Renaming /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/assets (244343:atomicity.py:289)
+08:27:20.819 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1796286408592818479, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (244343:checkpoint.py:245)
+08:27:20.820 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (244343:array_metadata_store.py:362)
+08:27:20.823 [I] Renaming /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/train_state (244343:atomicity.py:289)
+08:27:20.826 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (244343:array_metadata_store.py:362)
+08:27:20.854 [I] Renaming /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0/params (244343:atomicity.py:289)
+08:27:20.854 [I] Renaming /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100.orbax-checkpoint-tmp-0 to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100 (244343:atomicity.py:289)
+08:27:20.856 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100`. (244343:atomicity.py:573)
+08:27:20.856 [I] Finished asynchronous save (blocking + background) in 32.27 seconds to /opt/pilot_ckpt/pi05_b1k_frozen_vlm_progress/grad_end/100 (244343:async_checkpointer.py:412)
+08:27:20.856 [I] [process=0][thread=async_save] Background save thread done.                      (244343:async_checkpointer.py:143)
+08:27:20.856 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (244343:async_checkpointer.py:266)
+08:27:20.857 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (244343:async_checkpointer.py:276)
+08:27:20.857 [I] [process=0][thread=save_finalize][step=100] CheckpointManager Save Finalize is syncing with other hosts... (244343:checkpoint_manager.py:2095)
+08:27:20.857 [I] [process=0][thread=save_finalize][step=100] CheckpointManager Save Finalize is done on all hosts. (244343:checkpoint_manager.py:2110)
+08:27:20.857 [I] [process=0][thread=MainThread][step=100][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=100. (244343:checkpoint_manager.py:2010)
+TRAIN_DONE

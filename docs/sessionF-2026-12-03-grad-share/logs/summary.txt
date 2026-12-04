@@ -1,0 +1,15 @@
+                                                start         end
+                                            (released      (arm B
+                                           +new head)  step 5999)
+progress_loss, first step                      0.6616      0.0001
+progress_loss, median                          0.5829      0.0003
+action_loss, median                            0.0576      0.0221
+|grad action_loss|                             0.7324      0.4397
+|grad progress_loss| (unweighted)              4.1369      0.0178
+progress share of gradient at lambda=0.15      0.4676      0.0054
+cosine(grad action, grad progress)            -0.0522      0.0303
+gradient measurements                         21.0000     21.0000
+
+end/start, |grad progress_loss|:   0.004
+end/start, progress gradient share: 0.011
+ok   end checkpoint opens at progress_loss=0.0001: trained head loaded

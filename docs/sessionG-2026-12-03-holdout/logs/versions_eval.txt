@@ -1,0 +1,7 @@
+behavior26 c2bc182 (claude/wonderful-euler-u0b90p)
+jax 0.5.3 [CudaDevice(id=0)]
+norm stats 17e4deff2a7fe524 (shot two: 17e4deff2a7fe524)
+HOLDOUT_OK 20 held-out episodes [3, 7, 14, 33, 49, 56, 93, 97, 107, 111, 115, 117, 124, 142, 153, 154, 175, 187, 189, 196]; frames train 389490, held-out 40438
+train fingerprint 2e6b6f8e5e1dce1d
+heldout fingerprint 622c77a88fcae1a0
+arm A /opt/hold_ckpts/holdout/armA/5999; arm B /opt/hold_ckpts/holdout/armB/5999

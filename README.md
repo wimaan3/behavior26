@@ -22,7 +22,8 @@ Authors: Imaan Soltanalipour, Jeffrey Le.
 
 π₀.₅ fine-tuned for 6,000 steps from the organisers' released `turning_on_radio` checkpoint,
 vision-language backbone frozen, with an auxiliary progress head (λ 0.15). The paired A/B finds
-**no effect of the head** (ΔQ +0.019, 95% CI [−0.091, +0.128], p = 0.73). One task of 100 was
+**no effect of the head** (ΔQ +0.019, 95% CI [−0.091, +0.128], p = 0.73). That is a null
+result, not evidence of no effect: at 80% power this design detects only |ΔQ| ≥ 0.155. One task of 100 was
 attempted, so the overall challenge score is about 0.0045. Details and caveats are in the report.
 
 **1. Serve the policy** (one GPU with bfloat16 support, ~6 GB of GPU memory):
@@ -75,6 +76,7 @@ GPUs: [`docs/RUNPOD-FINDINGS.md`](docs/RUNPOD-FINDINGS.md).
 
 | | |
 |---|---|
+| **Follow-ups, Dec 2026** | [Session F](docs/sessionF-2026-12-03-grad-share/): the progress term's share of the update falls from 47% to 0.5% over shot two. [Session G](docs/sessionG-2026-12-03-holdout/): retrained with 20 held-out radio demos. The head generalises (held-out AUROC 0.9995), but arm A's features already encode the label (probe AUROC 0.93), and held-out action loss is 1.2% worse with the head. |
 | **Measured on GPU** | The evaluator renders and scores on RunPod. **Baseline Q = 0.111** (released checkpoint, `turning_on_radio`, n=27). Evaluation cost model: scene load once per job, 30.8 s per instance, 20.4 FPS end to end. |
 | **Validated on real data** | Per-task slicing, progress-label merge and compaction: 10/10 checks, five silent-corruption bugs caught first. |
 | **Trained on GPU (rungs 1–5, 1,000 steps)** | Both arms fit at batch 32 on an RTX PRO 4500. The progress head **learns** (z = 18.7) and does **not** degrade the action loss. λ ≈ 0.14–0.15 gives the head a 20% gradient share. Throughput does not depend on task count. |

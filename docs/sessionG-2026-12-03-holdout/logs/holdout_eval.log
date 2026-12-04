@@ -1,0 +1,99 @@
+15:18:28 held-out: 20 episodes, 8088 frames (stride 5), label mean 0.289
+15:18:28 arm A: loading /opt/hold_ckpts/holdout/armA/5999/params with pi05_b1k_frozen_vlm
+15:21:13 arm A: 32/8088 frames, 4.862 s/frame
+15:22:03 arm A: 672/8088 frames, 0.306 s/frame
+15:22:53 arm A: 1312/8088 frames, 0.195 s/frame
+15:23:43 arm A: 1952/8088 frames, 0.157 s/frame
+15:24:34 arm A: 2592/8088 frames, 0.138 s/frame
+15:25:24 arm A: 3232/8088 frames, 0.126 s/frame
+15:26:15 arm A: 3872/8088 frames, 0.118 s/frame
+15:27:06 arm A: 4512/8088 frames, 0.113 s/frame
+15:27:56 arm A: 5152/8088 frames, 0.109 s/frame
+15:28:47 arm A: 5792/8088 frames, 0.105 s/frame
+15:29:37 arm A: 6432/8088 frames, 0.103 s/frame
+15:30:28 arm A: 7072/8088 frames, 0.100 s/frame
+15:31:18 arm A: 7712/8088 frames, 0.099 s/frame
+15:32:19 arm B: loading /opt/hold_ckpts/holdout/armB/5999/params with pi05_b1k_frozen_vlm_progress
+15:34:41 arm B: 32/8088 frames, 4.223 s/frame
+15:35:31 arm B: 672/8088 frames, 0.275 s/frame
+15:36:21 arm B: 1312/8088 frames, 0.179 s/frame
+15:37:12 arm B: 1952/8088 frames, 0.146 s/frame
+15:38:02 arm B: 2592/8088 frames, 0.130 s/frame
+15:38:53 arm B: 3232/8088 frames, 0.120 s/frame
+15:39:43 arm B: 3872/8088 frames, 0.113 s/frame
+15:40:34 arm B: 4512/8088 frames, 0.108 s/frame
+15:41:24 arm B: 5152/8088 frames, 0.105 s/frame
+15:42:15 arm B: 5792/8088 frames, 0.102 s/frame
+15:43:06 arm B: 6432/8088 frames, 0.099 s/frame
+15:43:56 arm B: 7072/8088 frames, 0.098 s/frame
+15:44:47 arm B: 7712/8088 frames, 0.096 s/frame
+{
+  "n_frames": 8088,
+  "n_episodes": 20,
+  "stride": 5,
+  "label_mean": 0.28919386863708496,
+  "arms": {
+    "A": {
+      "heldout_action_loss": 0.029897993430495262,
+      "probe": {
+        "features": {
+          "auroc": 0.9309174426751244,
+          "bce": 0.42664733266424243,
+          "n": 8088,
+          "n_groups": 20
+        },
+        "timestep": {
+          "auroc": 0.8996144913876503,
+          "bce": 0.35622886789715047,
+          "n": 8088,
+          "n_groups": 20
+        },
+        "features+time": {
+          "auroc": 0.9493178024306103,
+          "bce": 0.37354743649345,
+          "n": 8088,
+          "n_groups": 20
+        },
+        "label_mean": 0.28919386863708496,
+        "constant_bce": 0.6014283054371158
+      }
+    },
+    "B": {
+      "heldout_action_loss": 0.030274176970124245,
+      "heldout_progress_loss_head": 0.043845366686582565,
+      "head_auroc": 0.999499885140907,
+      "head_bce_at_t1": 0.03427751791696526,
+      "probe": {
+        "features": {
+          "auroc": 0.9992302321328668,
+          "bce": 0.05515951872471023,
+          "n": 8088,
+          "n_groups": 20
+        },
+        "timestep": {
+          "auroc": 0.8996144913876503,
+          "bce": 0.35622886789715047,
+          "n": 8088,
+          "n_groups": 20
+        },
+        "features+time": {
+          "auroc": 0.9993402202186064,
+          "bce": 0.0500387470482565,
+          "n": 8088,
+          "n_groups": 20
+        },
+        "label_mean": 0.28919386863708496,
+        "constant_bce": 0.6014283054371158
+      }
+    }
+  },
+  "action_loss_B_minus_A": {
+    "n_episodes": 20,
+    "mean_diff": 0.0003707176074385643,
+    "se": 4.304516996824827e-05,
+    "ci_low": 0.0002806230312689285,
+    "ci_high": 0.0004608121836082001,
+    "p_value": 5.510370602689542e-08
+  }
+}
+HOLDOUT_EVAL_OK

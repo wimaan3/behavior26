@@ -14,8 +14,9 @@ instances (10–36) × 4 attempts per arm, 108 attempts each, same GPU type for 
 | Arm B (progress head) | 40 / 108 | 0.370 |
 | **ΔQ (B − A), paired over 27 instances** | | **+0.019**, 95% CI [−0.091, +0.128], p = 0.73 |
 
-**Not significant.** The progress head makes no measurable difference on this task. The
-design could detect |ΔQ| ≥ 0.11. Full table: [`compare.txt`](compare.txt); per-attempt
+**Not significant.** The progress head makes no measurable difference on this task. At 80% power the
+design could detect only |ΔQ| ≥ 0.155 (0.11 is the CI half-width, which an effect
+of that size would clear only half the time; corrected 3 Dec 2026). Full table: [`compare.txt`](compare.txt); per-attempt
 JSON: [`results/`](results/).
 
 **Our own trained models complete the task.** Both arms succeed on about a third of

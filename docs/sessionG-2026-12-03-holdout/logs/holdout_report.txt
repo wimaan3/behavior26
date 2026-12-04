@@ -1,0 +1,12 @@
+frames 8088, episodes 20, label mean 0.289
+action loss A 0.02990  B 0.03027  B-A +0.00037 (+1.24%), B worse in 20/20 episodes
+  label=0: n 5749  A 0.02772  B 0.02803
+  label=1: n 2339  A 0.03526  B 0.03579
+head: AUROC 0.9995, BCE 0.0343, acc@0.5 0.9880, per-episode AUROC min 0.999 (n=20)
+probe AUROC / BCE by L2 strength:
+  l2=0.1    A 0.9394 / 0.442   B 0.9987 / 0.055
+  l2=1      A 0.9311 / 0.425   B 0.9993 / 0.053
+  l2=10     A 0.9287 / 0.346   B 0.9992 / 0.055
+  l2=100    A 0.9236 / 0.268   B 0.9991 / 0.052
+  l2=1000   A 0.9194 / 0.222   B 0.9989 / 0.051
+  l2=10000  A 0.9202 / 0.237   B 0.9989 / 0.067

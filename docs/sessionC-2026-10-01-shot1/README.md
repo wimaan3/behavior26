@@ -157,8 +157,10 @@ Shared by both arms: data fingerprint `8a7853e2ea95d1ca cf9b6e5ec1b01a79`, norm 
 - **The progress head learned.** Its loss fell well below chance and plateaued around step 7000.
 - **Action loss, end of training:** B − A = −0.0003, 95% CI [−0.0060, +0.0053] (last
   1000 steps, unpaired). No measurable difference.
-- **Action loss, first 1000 steps, exactly paired** (same seed, identical batches): B − A =
-  **+0.0009, 95% CI [+0.0004, +0.0014]**. By the rule pre-registered on 2026-09-15
+- **Action loss, first 1000 steps, exactly paired** (same seed, identical batches): over the
+  last 100 of them (steps 900–999, the window the pre-registered rule uses) B − A =
+  **+0.0009, 95% CI [+0.0004, +0.0014]**; over all of steps 0–999 it is +0.0010, CI
+  [+0.0009, +0.0012], about 0.3% (window label corrected 4 Dec 2026). By the rule pre-registered on 2026-09-15
   ("degraded = interval entirely above 0"), that window **counts as degraded**. It is ~0.5% of
   the loss, and it is not distinguishable by the end. It's reported here as the rule
   requires, not explained away.
